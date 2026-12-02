@@ -12,7 +12,7 @@ from dataclasses import asdict
 
 from temporalio.client import Client
 
-from .models import TASK_QUEUE, Order, OrderItem
+from .models import TASK_QUEUE, TEMPORAL_ADDRESS, Order, OrderItem
 from .workflows import OrderFulfillmentWorkflow
 
 
@@ -32,7 +32,7 @@ async def main() -> None:
     sh = sub.add_parser("ship"); sh.add_argument("order_id"); sh.add_argument("tracking_no")
     a = p.parse_args()
 
-    client = await Client.connect("localhost:7233")
+    client = await Client.connect(TEMPORAL_ADDRESS)
     if a.cmd == "start":
         order = Order(order_id=a.order_id, customer_email="customer@example.com",
                       items=[OrderItem("SKU-001", 2)], amount=1500.0,

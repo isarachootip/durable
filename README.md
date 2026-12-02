@@ -90,3 +90,13 @@ $env:PYTHONIOENCODING="utf-8"
 ## หมายเหตุ
 - พอร์ต 8000 ในเครื่องนี้มีโปรแกรมอื่นใช้อยู่ mock จึงใช้ 18080
 - โค้ดใน `workflows.py` ต้อง deterministic (ห้ามเรียก network, สุ่ม หรืออ่านเวลาเครื่องตรงๆ) งานพวกนั้นต้องอยู่ใน activity
+
+## Deploy บน Coolify (Single Container)
+โปรเจกต์มี `Dockerfile` และ `docker-compose.yml` ที่รันครบทั้ง Temporal Server (Linux CLI), Mock 5 Systems, Worker และหน้า Web Demo Dashboard ใน container เดียว (พอร์ต `8000`):
+- **Build Pack**: `Dockerfile` (หรือ `Docker Compose`)
+- **Ports Exposes**: `8000`
+- **Healthcheck**: `/health`
+- **Persistent Storage (แนะนำ)**: mount volume ไปที่ `/app/data` เพื่อเก็บ `temporal.db` ข้าม redeploy
+- **URL ที่เข้าถึงได้**:
+  - `/` — Demo Dashboard (สั่ง Order, กด Ship Signal, จำลองระบบล่ม 503, Kill/Restart Worker)
+  - `/temporal/` — Temporal Web UI (reverse proxy ในโดเมนเดียวกัน)

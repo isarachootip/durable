@@ -1,8 +1,10 @@
+import os
 from dataclasses import dataclass, field
 from typing import List, Optional
 
 TASK_QUEUE = "order-fulfillment"
-MOCK_BASE_URL = "http://127.0.0.1:18080"  # port 8000 is used by other apps on this machine
+TEMPORAL_ADDRESS = os.environ.get("TEMPORAL_ADDRESS", "localhost:7233")
+MOCK_BASE_URL = os.environ.get("MOCK_BASE_URL", "http://127.0.0.1:18080")
 
 
 @dataclass

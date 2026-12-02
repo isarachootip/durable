@@ -1,0 +1,14 @@
+services:
+  durable:
+    build: .
+    expose:
+      - "8000"
+    environment:
+      - PORT=8000
+      - DATA_DIR=/app/data
+    volumes:
+      - temporal_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  temporal_data:

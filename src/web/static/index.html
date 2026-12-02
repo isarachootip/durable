@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durable Execution Demo — Temporal + Python</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Durable Execution PoC</h1>
+      <p class="subtitle">Order Fulfillment ข้าม 5 ระบบองค์กรด้วย Temporal + Python</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-primary" href="/temporal/" target="_blank" rel="noopener">
+        เปิด Temporal Web UI ↗
+      </a>
+      <button class="btn btn-ghost" id="btn-refresh">รีเฟรช</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>1. สร้างคำสั่งซื้อ (Start Workflow)</h2>
+        <div class="form-row">
+          <label>Order ID
+            <input id="order-id" type="text" placeholder="เช่น A001" />
+          </label>
+          <label>ยอดเงิน (THB)
+            <input id="order-amount" type="number" value="1500" min="1" />
+          </label>
+          <label>Shipment Timeout (วินาที)
+            <input id="order-timeout" type="number" value="259200" min="3" />
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-start-ok">เริ่ม Order ปกติ</button>
+          <button class="btn btn-warn" id="btn-start-declined">บัตรถูกปฏิเสธ (F3 Saga)</button>
+          <button class="btn btn-ghost" id="btn-start-timeout">Timeout 10 วิ (F4)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. ควบคุม Worker (ทดสอบ F1 &amp; F5)</h2>
+        <div class="worker-status" id="worker-status">กำลังตรวจสอบ...</div>
+        <div class="btn-group">
+          <button class="btn btn-ok" id="btn-worker-start">Start Worker ปกติ</button>
+          <button class="btn btn-warn" id="btn-worker-bug">Start แบบมี Bug (F5)</button>
+          <button class="btn btn-danger" id="btn-worker-kill">Kill Worker (F1)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>3. Mock 5 ระบบองค์กร — จำลองระบบล่ม 503 (F2) &amp; ตัวนับป้องกันซ้ำ</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-mock-reset">Reset Stats</button>
+      </div>
+      <div class="outage-grid" id="outage-grid"></div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>4. รายการ Workflows ล่าสุด (Auto-refresh ทุก 3 วินาที)</h2>
+        <span class="hint">กด "ยืนยันส่งของ" เพื่อส่ง Signal หรือกด "Temporal UI" ดู Event History</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>สถานะ / ขั้นตอน</th>
+              <th>Pending Activity / Error ล่าสุด</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr><td colspan="4" class="muted">กำลังโหลด...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
